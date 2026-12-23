@@ -9,13 +9,10 @@ import config from "../config/env.config.js";
 import morgan from "morgan";
 
  
-app.use(
-  cors({
-    origin:config.FRONTEND_URL
-,
-    credentials: true,
-  })
-);
+app.use(cors({
+  origin: process.env.FRONTEND_URL,
+  credentials: true
+}));
 
 app.use(express.json())
 

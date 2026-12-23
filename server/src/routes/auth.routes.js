@@ -82,12 +82,14 @@ router.get(
         { refreshToken }
       );
 
-      res.cookie("refreshToken", refreshToken, {
-        httpOnly: true,
-        secure: true,
-        sameSite: "none",
-        path: "/"
-      });
+  res.cookie("refreshToken", refreshToken, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  path: "/"
+});
+
+
 return res.redirect(
   `${config.FRONTEND_URL}/main/dashboard`
 );
