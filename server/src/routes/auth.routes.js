@@ -84,8 +84,8 @@ router.get(
 
   res.cookie("refreshToken", refreshToken, {
   httpOnly: true,
-  secure: true,
-  sameSite: "none",
+  secure: config.NODE_ENV === "production",
+  sameSite: config.NODE_ENV === "production" ? "none" : "lax",
   path: "/"
 });
 

@@ -20,7 +20,9 @@ const config =  {
     GOOGLE_CLIENT_SECRET : process.env.GOOGLE_CLIENT_SECRET  ,
 
 
-    FRONTEND_URL : process.env.FRONTEND_URL
+    FRONTEND_URL : process.env.FRONTEND_URL,
+    CLIENT_URLS : process.env.CLIENT_URLS || process.env.FRONTEND_URL,
+    NODE_ENV : process.env.NODE_ENV || "development"
 }
 
 export default config 

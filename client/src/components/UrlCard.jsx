@@ -1,7 +1,8 @@
 import { toast } from "react-hot-toast";
 
 const UrlCard = ({ elem }) => {
-  const shortUrl = `http://localhost:3000/api/url/${elem.shortCode}`;
+  const apiUrl = (import.meta.env.VITE_BASE_API_URL || "http://localhost:3000/api").replace(/\/api\/?$/, "");
+  const shortUrl = `${apiUrl}/api/url/${elem.shortCode}`;
 
   const handleCopy = async () => {
     try {

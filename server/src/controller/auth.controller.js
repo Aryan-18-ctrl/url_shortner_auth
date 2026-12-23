@@ -3,6 +3,15 @@ import bcrypt from "bcryptjs"
 import { generateTokens } from "../utils/auth.util.js"
 import { verifyAccessToken , verifyRefreshToken } from "../utils/auth.util.js"
 
+const isProduction = process.env.NODE_ENV === "production";
+const refreshCookieOptions = {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+        path: "/"
+};
+
 // register controller
 
 export const registerControlller =  async (req , res)=>{
@@ -104,12 +113,7 @@ await userModel.findByIdAndUpdate(
     { refreshToken }
 );
 
- res.cookie("refreshToken", refreshToken, {
-        httpOnly: true,
-        secure: false,
-        sameSite: "lax",
-        maxAge: 7 * 24 * 60 * 60 * 1000
- });
+ res.cookie("refreshToken", refreshToken, refreshCookieOptions);
 
  return res.status(200).json({
         message:"user logged in" , 
@@ -246,12 +250,7 @@ const { accessToken } = generateTokens(user._id);
 
 // concurrent requests and falsely look like refresh-token reuse. 
 
-res.cookie("refreshToken", refreshTokens, {
-    httpOnly: true,
-    secure: true, // localhost HTTP
-    sameSite: "lax",
-    maxAge: 7 * 24 * 60 * 60 * 1000
-});
+res.cookie("refreshToken", refreshTokens, refreshCookieOptions);
 
 return res.status(200).json({
         message:"token refreshed successfully" , 
@@ -289,11 +288,7 @@ export const logOutController = async (req , res)=>{
   const { id } = verifyRefreshToken(token);
   await userModel.findByIdAndUpdate(id, { refreshToken: null });
 
-res.clearCookie("refreshToken", {
-  httpOnly: true,
-  secure: false,
-  sameSite: "lax"
-});
+res.clearCookie("refreshToken", refreshCookieOptions);
 
 return res.status(201).json({
         message:"logged out"
@@ -301,11 +296,7 @@ return res.status(201).json({
 
                 
         } catch (error) {
-                res.clearCookie("refreshToken", {
-                        httpOnly: true,
-                        secure: false,
-                        sameSite: "lax"
-                });
+                res.clearCookie("refreshToken", refreshCookieOptions);
                 return res.status(201).json({
                         message:"logged out"
                 })

@@ -8,6 +8,7 @@ import { MyContext } from "../context/AuthContext";
 const Login = () => {
   const { setUser, setAccessToken } = useContext(MyContext);
   const { register, handleSubmit, reset, formState: { errors } } = useForm();
+  const apiUrl = import.meta.env.VITE_BASE_API_URL || "http://localhost:3000/api";
 
   const formData = async (data) => {
     try {
@@ -71,7 +72,7 @@ const Login = () => {
 
        <button
   onClick={() => {
-    window.location.href = `${import.meta.env.VITE_BASE_API_URL}/auth/google`;
+    window.location.href = `${apiUrl}/auth/google`;
   }}
   type="button"
   className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white py-3 transition hover:bg-gray-50 dark:border-gray-500 dark:bg-gray-800 dark:hover:bg-gray-600"
