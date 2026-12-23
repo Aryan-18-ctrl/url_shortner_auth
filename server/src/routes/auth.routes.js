@@ -50,62 +50,51 @@ router.get("/google" , passport.authenticate("google",
 
     // Steps 6–15: Google sends the user back with ?code=
 
-router.get("/google/callback" , 
-   passport.authenticate("google",
-    
-    { failureRedirect: "/" , 
-    session: false }
-)
-        , async  (req, res)=>{
-        
-        
-        const user = req.user
- const name =  user.displayName
- const email =  user?.emails[0]?.value
- const googleId =  user.id
 
-        
-    
-                const isUserExist = await userModel.findOne({googleId});
-        
-                if(isUserExist){
-        
-                    const { accessToken, refreshToken }  = generateTokens(isUserExist._id);
-        
-        await userModel.findByIdAndUpdate(
-            isUserExist._id,
-            { refreshToken }
-        );
-        
-         res.cookie("refreshToken",refreshToken , {httpOnly : true}) ;
+router.get(
+  "/google/callback",
+  passport.authenticate("google", {
+    failureRedirect: "/",
+    session: false
+  }),
+  async (req, res) => {
+    try {
+      const user = req.user;
+      const name = user.displayName;
+      const email = user?.emails[0]?.value;
+      const googleId = user.id;
 
-         
-        
+      let existingUser = await userModel.findOne({ googleId });
 
-             return res.redirect(302 , "http://localhost:5173/main/dashboard")
+      if (!existingUser) {
+        existingUser = await userModel.create({
+          name,
+          email,
+          googleId
+        });
+      }
 
-             
-                           
+      const { refreshToken } = generateTokens(existingUser._id);
 
+      await userModel.findByIdAndUpdate(
+        existingUser._id,
+        { refreshToken }
+      );
 
-        }
+      res.cookie("refreshToken", refreshToken, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "none",
+        path: "/"
+      });
 
-        
-         const newUser = await userModel.create({name  , email , googleId}) 
-        
-         let { accessToken, refreshToken }  = generateTokens(newUser._id);
-        
-         await userModel.findByIdAndUpdate(
-            newUser._id,
-            { refreshToken }
-        );
-        
-        res.cookie("refreshToken",refreshToken , {httpOnly : true}) ;
-        
-        return res.redirect(302 , "http://localhost:5173")  
-        
-                }
-         
-        
-         
-    )
+      return res.redirect(
+        `${process.env.FRONTEND_URL}/main/dashboard`
+      );
+
+    } catch (error) {
+      console.log("Google callback error:", error);
+      return res.redirect(`${process.env.FRONTEND_URL}/login`);
+    }
+  }
+);
