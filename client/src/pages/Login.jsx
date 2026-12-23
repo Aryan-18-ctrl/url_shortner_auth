@@ -69,14 +69,22 @@ const Login = () => {
           <div className="flex-1 border-t border-gray-300 dark:border-gray-500"></div>
         </div>
 
-        <button
-          onClick={() => { window.location.href = "https://url-shortner-auth-1.onrender.com/api/auth/google"; }}
-          type="button"
-          className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white py-3 transition hover:bg-gray-50 dark:border-gray-500 dark:bg-gray-800 dark:hover:bg-gray-600"
-        >
-          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="h-5 w-5" />
-          <span className="font-medium text-gray-700 dark:text-gray-100">Continue with Google</span>
-        </button>
+       <button
+  onClick={() => {
+    window.location.href = `${import.meta.env.VITE_BASE_API_URL}/auth/google`;
+  }}
+  type="button"
+  className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white py-3 transition hover:bg-gray-50 dark:border-gray-500 dark:bg-gray-800 dark:hover:bg-gray-600"
+>
+  <img
+    src="https://www.svgrepo.com/show/475656/google-color.svg"
+    alt="Google"
+    className="h-5 w-5"
+  />
+  <span className="font-medium text-gray-700 dark:text-gray-100">
+    Continue with Google
+  </span>
+</button>
 
         <p className="mt-6 text-center text-sm text-gray-600 dark:text-gray-300">
           Don&apos;t have an account?{" "}
