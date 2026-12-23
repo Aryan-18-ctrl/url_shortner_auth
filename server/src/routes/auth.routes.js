@@ -6,6 +6,7 @@ import { registerValidation , loginValidation } from "../../validator/auth.valid
 import userModel from "../model/user.model.js";
 import passport from "../config/passpost.js";
 import { generateTokens } from "../utils/auth.util.js";
+import config from "../config/env.config.js";
 
 const router = Router();
 
@@ -87,14 +88,17 @@ router.get(
         sameSite: "none",
         path: "/"
       });
-
-      return res.redirect(
-        `${process.env.FRONTEND_URL}/main/dashboard`
-      );
+return res.redirect(
+  `${config.FRONTEND_URL}/main/dashboard`
+);
 
     } catch (error) {
       console.log("Google callback error:", error);
-      return res.redirect(`${process.env.FRONTEND_URL}/`);
+      return res.status(500).json({
+        message: "Internal server error",
+      });
+
+       
     }
   }
 );
