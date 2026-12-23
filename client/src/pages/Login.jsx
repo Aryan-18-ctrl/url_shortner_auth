@@ -70,7 +70,7 @@ const Login = () => {
         </div>
 
         <button
-          onClick={() => { window.location.href = "http://localhost:3000/api/auth/google"; }}
+          onClick={() => { window.location.href = "https://url-shortner-auth-1.onrender.com/api/auth/google"; }}
           type="button"
           className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white py-3 transition hover:bg-gray-50 dark:border-gray-500 dark:bg-gray-800 dark:hover:bg-gray-600"
         >
