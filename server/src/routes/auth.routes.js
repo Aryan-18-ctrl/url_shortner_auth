@@ -94,7 +94,7 @@ router.get(
 
     } catch (error) {
       console.log("Google callback error:", error);
-      return res.redirect(`${process.env.FRONTEND_URL}/login`);
+      return res.redirect(`${process.env.FRONTEND_URL}/`);
     }
   }
 );

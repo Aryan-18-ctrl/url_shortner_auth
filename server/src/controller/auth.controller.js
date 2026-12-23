@@ -248,7 +248,7 @@ const { accessToken } = generateTokens(user._id);
 
 res.cookie("refreshToken", refreshTokens, {
     httpOnly: true,
-    secure: false, // localhost HTTP
+    secure: true, // localhost HTTP
     sameSite: "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000
 });
