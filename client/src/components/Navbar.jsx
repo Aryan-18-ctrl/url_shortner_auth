@@ -11,9 +11,14 @@ const Navbar = () => {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-gray-200/80 bg-white/90 backdrop-blur-xl dark:border-gray-700 dark:bg-gray-900/90">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/main/dashboard" className="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
+       <div className="flex items-center gap-2 ">
+           <img className="sm:w-10 sm:h-[40px] w-8 h-[35px]" src="../favicon.png" alt="logo"></img>
+         <Link to="/main/dashboard" className="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
           Link<span className="text-blue-600 dark:text-blue-400">Short</span>
-        </Link>
+        </Link> 
+       
+       </div>
+      
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
